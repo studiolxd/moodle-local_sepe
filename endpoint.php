@@ -34,14 +34,14 @@ define('NO_DEBUG_DISPLAY', true);
 
 // Load Moodle config. __DIR__ resolves symlinks, so the standard
 // '../../config.php' breaks when this plugin dir is symlinked into
-// Moodle for development. Resolve config.php via the web document root
-// (the Moodle web root in both the legacy and 5.x `public/` layouts);
-// fall back to the relative path for CLI / non-symlinked installs.
+// Moodle for development. Use the standard relative path whenever it
+// exists (every normal install); only when it does not (symlinked dev
+// checkout) fall back to the web document root, which is the Moodle web
+// root in both the legacy and 5.x `public/` layouts.
 require(
-    (!empty($_SERVER['DOCUMENT_ROOT'])
-        && is_file(rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/config.php'))
-        ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/config.php'
-        : __DIR__ . '/../../config.php'
+    (is_file(__DIR__ . '/../../config.php') || empty($_SERVER['DOCUMENT_ROOT']))
+        ? __DIR__ . '/../../config.php'
+        : rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/config.php'
 );
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {

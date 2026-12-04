@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.1 (2026-12-04)
+
+Sin cambios funcionales ni en la comunicación con el SEPE.
+
+- `endpoint.php`, `index.php` y `cli/reset_validation_data.php` cargan
+  `config.php` aunque el plugin esté enlazado con un symlink en la Moodle
+  (desarrollo): con el enlace, la ruta relativa salía del árbol de Moodle y
+  daba un error fatal.
+- Las páginas web usan la ruta relativa de siempre en cualquier instalación
+  normal y solo recurren a `DOCUMENT_ROOT` si esa ruta no existe; así nunca
+  cargan el `config.php` de otra aplicación cuando Moodle está en una
+  subcarpeta.
+
 ## 1.2.0 (2026-10-11)
 
 Amplía el soporte a Moodle 4.4 y 4.5 (LTS), 5.0 y 5.1, además de 5.2 y 5.3.
