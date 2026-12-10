@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>wsdl/ProveedorCentroTFWS.wsdl</location>
+    <name>SEPE ProveedorCentroTFWS WSDL</name>
+    <description>Official WSDL of the SEPE web service for monitoring e-learning training actions. The soap:address is replaced with a placeholder so that the plugin can serve it with the site's URL.</description>
+    <version>2014-06</version>
+    <license>SEPE legal notice (https://www.sepe.es)</license>
+    <copyrights>
+      <copyright>Servicio Público de Empleo Estatal (SEPE)</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>xsd/ACCIONES_INICIADAS_DEL_CENTRO_V11.xsd</location>
+    <name>SEPE ACCIONES_INICIADAS_DEL_CENTRO schema</name>
+    <description>Official XSD of the SEPE data model, with a trailing space in an element name corrected (see README.md).</description>
+    <version>1.1</version>
+    <license>SEPE legal notice (https://www.sepe.es)</license>
+    <copyrights>
+      <copyright>Servicio Público de Empleo Estatal (SEPE)</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>tests/fixtures</location>
+    <name>SEPE self-assessment kit messages</name>
+    <description>Sample SOAP requests and responses from the SEPE self-assessment kit, used only by the tests.</description>
+    <version>2019-11</version>
+    <license>SEPE legal notice (https://www.sepe.es)</license>
+    <copyrights>
+      <copyright>Servicio Público de Empleo Estatal (SEPE)</copyright>
+    </copyrights>
+  </library>
+</libraries>
