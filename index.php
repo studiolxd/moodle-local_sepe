@@ -22,17 +22,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// Load Moodle config. __DIR__ resolves symlinks, so the standard
-// '../../config.php' breaks when this plugin dir is symlinked into
-// Moodle for development. Use the standard relative path whenever it
-// exists (every normal install); only when it does not (symlinked dev
-// checkout) fall back to the web document root, which is the Moodle web
-// root in both the legacy and 5.x `public/` layouts.
-require(
-    (is_file(__DIR__ . '/../../config.php') || empty($_SERVER['DOCUMENT_ROOT']))
-        ? __DIR__ . '/../../config.php'
-        : rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/config.php'
-);
+require(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 admin_externalpage_setup('local_sepe_manage');
